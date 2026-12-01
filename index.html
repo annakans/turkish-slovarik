@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Словарик · Turkish notes</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#efe3d3;--paper:#fbf6ea;--ink:#3a3029;--line:#e6dcc8;--muted:#8a7a6a;--accent:#d98e9c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2b2420}}
+:root[data-theme="dark"]{--bg:#2b2420}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:'Nunito',system-ui,sans-serif;color:var(--ink);padding:16px 12px 40px}
+.nb{max-width:620px;margin:0 auto;background:var(--paper);border-radius:10px 22px 22px 10px;padding:20px 14px 20px 34px;overflow:hidden;position:relative;box-shadow:0 8px 28px rgba(80,50,30,.25);}
+.rings{position:absolute;left:6px;top:18px;bottom:18px;display:flex;flex-direction:column;justify-content:space-between}
+.rings i{display:block;width:20px;height:8px;border-radius:6px;background:linear-gradient(#e7c98a,#b98d3f);box-shadow:0 1px 2px rgba(0,0,0,.3)}
+h1{font-family:'Caveat',cursive;font-size:38px;margin:0;line-height:1;letter-spacing:.5px}
+h1 span{color:var(--accent)}
+.sub{font-family:'Caveat',cursive;font-size:21px;color:var(--muted);margin:6px 0 16px}
+.badge{display:inline-block;margin-bottom:10px;font-family:'Caveat',cursive;font-size:16px;text-align:center;background:#fdeef0;border:2px solid #f0c5cc;border-radius:16px;padding:4px 10px;transform:rotate(3deg);color:#a8636f}
+.row{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr) 20px;gap:8px;padding:9px 0;border-bottom:1px dashed var(--line);align-items:start;background:var(--paper)}
+.w{display:inline-block;max-width:100%;overflow-wrap:anywhere;font-weight:700;font-size:15px;padding:4px 10px;border-radius:8px;color:#3a3029}
+.pos{font-size:12px;color:var(--muted);margin-left:4px}
+.m{font-size:14.5px;line-height:1.4}
+.ex{font-size:13px;color:var(--muted);margin-top:3px;font-style:italic}
+.ic{font-size:15px;text-align:center}
+.del{border:0;background:none;color:#c9a9a9;cursor:pointer;font-size:14px;padding:0}
+.cnt{font-family:'Caveat',cursive;font-size:20px;color:var(--muted);text-align:right;margin-top:8px}
+form{margin-top:18px;background:#fff8;border:2px dashed #e3c9a8;border-radius:14px;padding:12px;display:grid;gap:8px}
+form h2{font-family:'Caveat',cursive;font-size:26px;margin:0}
+input,select{font:inherit;font-size:15px;padding:9px 10px;border:1px solid #e3d5bd;border-radius:9px;background:#fffdf7;color:var(--ink);width:100%}
+.two{display:grid;grid-template-columns:1fr 110px;gap:8px}
+button.add{font:inherit;font-weight:700;background:var(--accent);color:#fff;border:0;border-radius:10px;padding:10px;cursor:pointer}
+.foot{font-family:'Caveat',cursive;text-align:center;color:var(--accent);font-size:20px;margin-top:16px}
+.note{font-size:11.5px;color:var(--muted);text-align:center;margin-top:4px}
+@media (max-width:480px){.row{grid-template-columns:minmax(0,1fr) 20px}.row>div:nth-child(2){grid-column:1;grid-row:2}.row>.ic,.row>.del{grid-column:2;grid-row:1}.two{grid-template-columns:1fr 90px}}
+</style>
+</head>
+<body>
+<div class="nb">
+<div class="rings"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="badge">новые слова,<br>новые мысли</div>
+<h1>Словарик <span>notes</span> 🌷</h1>
+<div class="sub">Türkçe · English — слово за словом, шаг за шагом</div>
+<div id="list">
+<div class="row"><div><span class="w" style="background:#f4c9d3">Adımlar atmak</span><span class="pos"></span></div><div><div class="m">делать шаги, предпринимать действия</div><div class="ex">ciddi adımlar atmak — начать серьёзно действовать</div></div><div class="ic">♡</div></div>
+<div class="row"><div><span class="w" style="background:#f9d8bf">İlgim</span><span class="pos">(n.)</span></div><div><div class="m">мой интерес (от «ilgi» — интерес)</div></div><div class="ic">🌿</div></div>
+<div class="row"><div><span class="w" style="background:#d3e6c6">Tutku</span><span class="pos">(n.)</span></div><div><div class="m">страсть, сильное увлечение</div></div><div class="ic">☁️</div></div>
+<div class="row"><div><span class="w" style="background:#d0dff2">Meslek haline getirmek</span><span class="pos"></span></div><div><div class="m">превратить в профессию</div></div><div class="ic">✨</div></div>
+<div class="row"><div><span class="w" style="background:#dfd0ef">Seviye</span><span class="pos">(n.)</span></div><div><div class="m">уровень</div><div class="ex">dil seviyesi — уровень языка</div></div><div class="ic">🌸</div></div>
+<div class="row"><div><span class="w" style="background:#f7e8b0">Engeli aşmak</span><span class="pos"></span></div><div><div class="m">преодолеть препятствие / барьер</div></div><div class="ic">💡</div></div>
+<div class="row"><div><span class="w" style="background:#f4c9d3">Başvurmak</span><span class="pos">(v.)</span></div><div><div class="m">подавать заявку, обращаться (в агентство, на кастинг)</div></div><div class="ic">♡</div></div>
+<div class="row"><div><span class="w" style="background:#f9d8bf">Yenmek</span><span class="pos">(v.)</span></div><div><div class="m">победить, преодолеть (страх, проблему)</div></div><div class="ic">🌿</div></div>
+<div class="row"><div><span class="w" style="background:#d3e6c6">Hedeflemek</span><span class="pos">(v.)</span></div><div><div class="m">ставить целью, стремиться к чему-то</div></div><div class="ic">☁️</div></div>
+</div><div id="mine"></div>
+<div class="cnt" id="cnt">слов в словарике: 9</div>
+<form id="f">
+<h2>+ новое слово</h2>
+<input id="w" placeholder="слово (Türkçe)" required>
+<input id="m" placeholder="значение" required>
+<input id="e" placeholder="пример (необязательно)">
+<button class="add" type="submit">Записать ✨</button>
+<div class="note">Слова, добавленные здесь, сохраняются в этом браузере (локально).</div>
+</form>
+<div class="foot">one word a day, one step ahead ☆</div>
+</div>
+<script>
+var BASE=[
+["Adımlar atmak","","делать шаги, предпринимать действия","ciddi adımlar atmak — начать серьёзно действовать"],
+["İlgim","(n.)","мой интерес (от «ilgi» — интерес)",""],
+["Tutku","(n.)","страсть, сильное увлечение",""],
+["Meslek haline getirmek","","превратить в профессию",""],
+["Seviye","(n.)","уровень","dil seviyesi — уровень языка"],
+["Engeli aşmak","","преодолеть препятствие / барьер",""],
+["Başvurmak","(v.)","подавать заявку, обращаться (в агентство, на кастинг)",""],
+["Yenmek","(v.)","победить, преодолеть (страх, проблему)",""],
+["Hedeflemek","(v.)","ставить целью, стремиться к чему-то",""]];
+var COL=["#f4c9d3","#f9d8bf","#d3e6c6","#d0dff2","#dfd0ef","#f7e8b0"];
+var ICO=["♡","🌿","☁️","✨","🌸","💡"];
+var mine=[];
+try{mine=JSON.parse(localStorage.getItem("slovarik")||"[]")||[]}catch(e){mine=[]}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function render(){
+var all=mine,h="",B=document.querySelectorAll("#list .row").length;
+all.forEach(function(r,j){var i=j+B;
+h+='<div class="row"><div><span class="w" style="background:'+COL[i%6]+'">'+esc(r[0])+'</span><span class="pos">'+esc(r[1])+'</span></div><div><div class="m">'+esc(r[2])+'</div>'+(r[3]?'<div class="ex">'+esc(r[3])+'</div>':'')+'</div>'+
+(i>=B?'<button class="del" data-i="'+(i-B)+'" aria-label="удалить">✕</button>':'<div class="ic">'+ICO[i%6]+'</div>')+'</div>';});
+document.getElementById("mine").innerHTML=h;
+document.getElementById("cnt").textContent="слов в словарике: "+(B+all.length);}
+function save(){try{localStorage.setItem("slovarik",JSON.stringify(mine))}catch(e){}}
+document.getElementById("f").addEventListener("submit",function(ev){
+ev.preventDefault();
+var g=function(id){return document.getElementById(id).value.trim()};
+mine.push([g("w"),"",g("m"),g("e")]);save();render();ev.target.reset();});
+document.getElementById("mine").addEventListener("click",function(ev){
+var i=ev.target.getAttribute&&ev.target.getAttribute("data-i");
+if(i!==null&&i!==undefined){mine.splice(+i,1);save();render();}});
+render();
+</script>
+</body>
+</html>
