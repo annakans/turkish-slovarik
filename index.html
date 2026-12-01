@@ -52,8 +52,23 @@ button.add{font:inherit;font-weight:700;background:var(--accent);color:#fff;bord
 <div class="row"><div><span class="w" style="background:#f4c9d3">Başvurmak</span><span class="pos">(v.)</span></div><div><div class="m">подавать заявку, обращаться (в агентство, на кастинг)</div></div><div class="ic">♡</div></div>
 <div class="row"><div><span class="w" style="background:#f9d8bf">Yenmek</span><span class="pos">(v.)</span></div><div><div class="m">победить, преодолеть (страх, проблему)</div></div><div class="ic">🌿</div></div>
 <div class="row"><div><span class="w" style="background:#d3e6c6">Hedeflemek</span><span class="pos">(v.)</span></div><div><div class="m">ставить целью, стремиться к чему-то</div></div><div class="ic">☁️</div></div>
+<div class="row"><div><span class="w" style="background:#f4c9d3">Bölüm</span><span class="pos">(n.)</span></div><div><div class="m">серия</div><div class="ex">Bu dizinin onuncu bölümünü izledim.</div></div><div class="ic">♡</div></div>
+<div class="row"><div><span class="w" style="background:#f9d8bf">Sarmak</span><span class="pos">(v.)</span></div><div><div class="m">обнимать, притягивать, затягивать</div><div class="ex">Bu dizi beni sarıyor.</div></div><div class="ic">🌿</div></div>
+<div class="row"><div><span class="w" style="background:#d3e6c6">Herhalde</span><span class="pos">(adv.)</span></div><div><div class="m">наверное, вероятно</div><div class="ex">Herhalde bu akşam uyuyacağım.</div></div><div class="ic">☁️</div></div>
+<div class="row"><div><span class="w" style="background:#d0dff2">Muhtemelen</span><span class="pos">(adv.)</span></div><div><div class="m">вероятно (более формально)</div></div><div class="ic">✨</div></div>
+<div class="row"><div><span class="w" style="background:#dfd0ef">İlkbahar</span><span class="pos">(n.)</span></div><div><div class="m">весна</div><div class="ex">İlkbaharda Antalya’ya gideceğiz.</div></div><div class="ic">🌸</div></div>
+<div class="row"><div><span class="w" style="background:#f7e8b0">Sonbahar</span><span class="pos">(n.)</span></div><div><div class="m">осень</div></div><div class="ic">💡</div></div>
+<div class="row"><div><span class="w" style="background:#f4c9d3">Artık</span><span class="pos">(adv.)</span></div><div><div class="m">уже</div><div class="ex">Antalya’da artık yüzebilirim.</div></div><div class="ic">♡</div></div>
+<div class="row"><div><span class="w" style="background:#f9d8bf">Portföy</span><span class="pos">(n.)</span></div><div><div class="m">портфолио</div></div><div class="ic">🌿</div></div>
+<div class="row"><div><span class="w" style="background:#d3e6c6">Netleşmek</span><span class="pos">(v.)</span></div><div><div class="m">проясняться, становиться ясным</div><div class="ex">Planım netleşiyor.</div></div><div class="ic">☁️</div></div>
+<div class="row"><div><span class="w" style="background:#d0dff2">Kabus</span><span class="pos">(n.)</span></div><div><div class="m">кошмар</div><div class="ex">Dün gece kabus gördüm.</div></div><div class="ic">✨</div></div>
+<div class="row"><div><span class="w" style="background:#dfd0ef">Ürkütücü</span><span class="pos">(adj.)</span></div><div><div class="m">пугающий</div><div class="ex">Rüya ürkütücüydü.</div></div><div class="ic">🌸</div></div>
+<div class="row"><div><span class="w" style="background:#f7e8b0">Zihin</span><span class="pos">(n.)</span></div><div><div class="m">ум, разум</div><div class="ex">Zihnim yorgundu.</div></div><div class="ic">💡</div></div>
+<div class="row"><div><span class="w" style="background:#f4c9d3">Dönem</span><span class="pos">(n.)</span></div><div><div class="m">период, этап</div><div class="ex">Sınav dönemi</div></div><div class="ic">♡</div></div>
+<div class="row"><div><span class="w" style="background:#f9d8bf">İçerik</span><span class="pos">(n.)</span></div><div><div class="m">контент</div></div><div class="ic">🌿</div></div>
+<div class="row"><div><span class="w" style="background:#d3e6c6">Abone</span><span class="pos">(n.)</span></div><div><div class="m">подписчик</div><div class="ex">Bu blogumda az abone var.</div></div><div class="ic">☁️</div></div>
 </div><div id="mine"></div>
-<div class="cnt" id="cnt">слов в словарике: 9</div>
+<div class="cnt" id="cnt">слов в словарике: 23</div>
 <form id="f">
 <h2>+ новое слово</h2>
 <input id="w" placeholder="слово (Türkçe)" required>
@@ -74,12 +89,28 @@ var BASE=[
 ["Engeli aşmak","","преодолеть препятствие / барьер",""],
 ["Başvurmak","(v.)","подавать заявку, обращаться (в агентство, на кастинг)",""],
 ["Yenmek","(v.)","победить, преодолеть (страх, проблему)",""],
-["Hedeflemek","(v.)","ставить целью, стремиться к чему-то",""]];
+["Hedeflemek","(v.)","ставить целью, стремиться к чему-то",""],
+["Bölüm","(n.)","серия","Bu dizinin onuncu bölümünü izledim."],
+["Sarmak","(v.)","обнимать, притягивать, затягивать","Bu dizi beni sarıyor."],
+["Herhalde","(adv.)","наверное, вероятно","Herhalde bu akşam uyuyacağım."],
+["Muhtemelen","(adv.)","вероятно (более формально)",""],
+["İlkbahar","(n.)","весна","İlkbaharda Antalya’ya gideceğiz."],
+["Sonbahar","(n.)","осень",""],
+["Artık","(adv.)","уже","Antalya’da artık yüzebilirim."],
+["Portföy","(n.)","портфолио",""],
+["Netleşmek","(v.)","проясняться, становиться ясным","Planım netleşiyor."],
+["Kabus","(n.)","кошмар","Dün gece kabus gördüm."],
+["Ürkütücü","(adj.)","пугающий","Rüya ürkütücüydü."],
+["Zihin","(n.)","ум, разум","Zihnim yorgundu."],
+["Dönem","(n.)","период, этап","Sınav dönemi"],
+["İçerik","(n.)","контент",""],
+["Abone","(n.)","подписчик","Bu blogumda az abone var."]
+];
 var COL=["#f4c9d3","#f9d8bf","#d3e6c6","#d0dff2","#dfd0ef","#f7e8b0"];
 var ICO=["♡","🌿","☁️","✨","🌸","💡"];
 var mine=[];
 try{mine=JSON.parse(localStorage.getItem("slovarik")||"[]")||[]}catch(e){mine=[]}
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&","<":"<",">":">",'"':"""}[c]})}
 function render(){
 var all=mine,h="",B=document.querySelectorAll("#list .row").length;
 all.forEach(function(r,j){var i=j+B;
