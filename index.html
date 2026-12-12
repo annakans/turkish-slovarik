@@ -11,7 +11,7 @@
 :root[data-theme="dark"]{--bg:#2b2420}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);font-family:'Nunito',system-ui,sans-serif;color:var(--ink);padding:16px 12px 40px}
-.nb{max-width:620px;margin:0 auto;background:var(--paper);border-radius:10px 22px 22px 10px;padding:20px 14px 20px 34px;overflow:hidden;position:relative;box-shadow:0 8px 28px rgba(80,50,30,.25);}
+.nb{max-width:620px;margin:0 auto;background:var(--paper);border-radius:10px 22px 22px 10px;padding:20px 14px 20px 34px;overflow:hidden;position:relative;box-shadow:0 8px 28px rgba(80,50,30,.25)}
 .rings{position:absolute;left:6px;top:18px;bottom:18px;display:flex;flex-direction:column;justify-content:space-between}
 .rings i{display:block;width:20px;height:8px;border-radius:6px;background:linear-gradient(#e7c98a,#b98d3f);box-shadow:0 1px 2px rgba(0,0,0,.3)}
 h1{font-family:'Caveat',cursive;font-size:38px;margin:0;line-height:1;letter-spacing:.5px}
@@ -33,6 +33,20 @@ input,select{font:inherit;font-size:15px;padding:9px 10px;border:1px solid #e3d5
 button.add{font:inherit;font-weight:700;background:var(--accent);color:#fff;border:0;border-radius:10px;padding:10px;cursor:pointer}
 .foot{font-family:'Caveat',cursive;text-align:center;color:var(--accent);font-size:20px;margin-top:16px}
 .note{font-size:11.5px;color:var(--muted);text-align:center;margin-top:4px}
+.mode-btn{font:inherit;font-weight:700;background:#fff;color:var(--accent);border:2px solid var(--accent);border-radius:10px;padding:10px;cursor:pointer;margin-top:10px;width:100%}
+.mode-btn:hover{background:var(--accent);color:#fff}
+.card-mode{display:none;text-align:center;padding:30px 10px}
+.card-mode.active{display:block}
+.card{background:#fff;border:2px solid var(--line);border-radius:16px;padding:30px 20px;margin:20px 0;min-height:180px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .2s}
+.card:active{transform:scale(.97)}
+.card-word{font-family:'Caveat',cursive;font-size:32px;color:var(--ink)}
+.card-answer{display:none;font-size:16px;color:var(--muted);margin-top:12px}
+.card-answer.show{display:block}
+.card-btns{display:flex;gap:10px;justify-content:center;margin-top:16px}
+.card-btns button{font:inherit;padding:10px 20px;border-radius:10px;border:0;cursor:pointer;font-weight:700}
+.btn-know{background:#d3e6c6;color:#3a3029}
+.btn-dont{background:#f4c9d3;color:#3a3029}
+.card-progress{font-family:'Caveat',cursive;font-size:18px;color:var(--muted);margin-top:10px}
 @media (max-width:480px){.row{grid-template-columns:minmax(0,1fr) 20px}.row>div:nth-child(2){grid-column:1;grid-row:2}.row>.ic,.row>.del{grid-column:2;grid-row:1}.two{grid-template-columns:1fr 90px}}
 </style>
 </head>
@@ -42,53 +56,92 @@ button.add{font:inherit;font-weight:700;background:var(--accent);color:#fff;bord
 <div class="badge">новые слова,<br>новые мысли</div>
 <h1>Словарик <span>notes</span> 🌷</h1>
 <div class="sub">Türkçe · English — слово за словом, шаг за шагом</div>
+<button class="mode-btn" id="modeBtn">🎰 Kart moduna geç</button>
+<div id="list-mode">
 <div id="list">
 <div class="row"><div><span class="w" style="background:#f4c9d3">Adımlar atmak</span><span class="pos"></span></div><div><div class="m">делать шаги, предпринимать действия</div><div class="ex">ciddi adımlar atmak — начать серьёзно действовать</div></div><div class="ic">♡</div></div>
-<div class="row"><div><span class="w" style="background:#f9d8bf">İlgim</span><span class="pos">(n.)</span></div><div><div class="m">мой интерес (от «ilgi» — интерес)</div></div><div class="ic">🌿</div></div>
+<div class="row"><div><span class="w" style="background:#f9d8bf">İlgim</span><span class="pos">(n.)</span></div><div><div class="m">мой интерес (от «ilgi» — интерес)</div></div><div class="ic">🏡</div></div>
 <div class="row"><div><span class="w" style="background:#d3e6c6">Tutku</span><span class="pos">(n.)</span></div><div><div class="m">страсть, сильное увлечение</div></div><div class="ic">☁️</div></div>
 <div class="row"><div><span class="w" style="background:#d0dff2">Meslek haline getirmek</span><span class="pos"></span></div><div><div class="m">превратить в профессию</div></div><div class="ic">✨</div></div>
 <div class="row"><div><span class="w" style="background:#dfd0ef">Seviye</span><span class="pos">(n.)</span></div><div><div class="m">уровень</div><div class="ex">dil seviyesi — уровень языка</div></div><div class="ic">🌸</div></div>
 <div class="row"><div><span class="w" style="background:#f7e8b0">Engeli aşmak</span><span class="pos"></span></div><div><div class="m">преодолеть препятствие / барьер</div></div><div class="ic">💡</div></div>
 <div class="row"><div><span class="w" style="background:#f4c9d3">Başvurmak</span><span class="pos">(v.)</span></div><div><div class="m">подавать заявку, обращаться (в агентство, на кастинг)</div></div><div class="ic">♡</div></div>
-<div class="row"><div><span class="w" style="background:#f9d8bf">Yenmek</span><span class="pos">(v.)</span></div><div><div class="m">победить, преодолеть (страх, проблему)</div></div><div class="ic">🌿</div></div>
+<div class="row"><div><span class="w" style="background:#f9d8bf">Yenmek</span><span class="pos">(v.)</span></div><div><div class="m">победить, преодолеть (страх, проблему)</div></div><div class="ic">🏡</div></div>
 <div class="row"><div><span class="w" style="background:#d3e6c6">Hedeflemek</span><span class="pos">(v.)</span></div><div><div class="m">ставить целью, стремиться к чему-то</div></div><div class="ic">☁️</div></div>
 <div class="row"><div><span class="w" style="background:#f4c9d3">Bölüm</span><span class="pos">(n.)</span></div><div><div class="m">серия</div><div class="ex">Bu dizinin onuncu bölümünü izledim.</div></div><div class="ic">♡</div></div>
-<div class="row"><div><span class="w" style="background:#f9d8bf">Sarmak</span><span class="pos">(v.)</span></div><div><div class="m">обнимать, притягивать, затягивать</div><div class="ex">Bu dizi beni sarıyor.</div></div><div class="ic">🌿</div></div>
+<div class="row"><div><span class="w" style="background:#f9d8bf">Sarmak</span><span class="pos">(v.)</span></div><div><div class="m">обнимать, притягивать, затягивать</div><div class="ex">Bu dizi beni sırıyor.</div></div><div class="ic">🏡</div></div>
 <div class="row"><div><span class="w" style="background:#d3e6c6">Herhalde</span><span class="pos">(adv.)</span></div><div><div class="m">наверное, вероятно</div><div class="ex">Herhalde bu akşam uyuyacağım.</div></div><div class="ic">☁️</div></div>
 <div class="row"><div><span class="w" style="background:#d0dff2">Muhtemelen</span><span class="pos">(adv.)</span></div><div><div class="m">вероятно (более формально)</div></div><div class="ic">✨</div></div>
-<div class="row"><div><span class="w" style="background:#dfd0ef">İlkbahar</span><span class="pos">(n.)</span></div><div><div class="m">весна</div><div class="ex">İlkbaharda Antalya’ya gideceğiz.</div></div><div class="ic">🌸</div></div>
+<div class="row"><div><span class="w" style="background:#dfd0ef">İlkbahar</span><span class="pos">(n.)</span></div><div><div class="m">весна</div><div class="ex">İlkbaharda Antalya’ya gideceğimiz.</div></div><div class="ic">🌸</div></div>
 <div class="row"><div><span class="w" style="background:#f7e8b0">Sonbahar</span><span class="pos">(n.)</span></div><div><div class="m">осень</div></div><div class="ic">💡</div></div>
 <div class="row"><div><span class="w" style="background:#f4c9d3">Artık</span><span class="pos">(adv.)</span></div><div><div class="m">уже</div><div class="ex">Antalya’da artık yüzebilirim.</div></div><div class="ic">♡</div></div>
-<div class="row"><div><span class="w" style="background:#f9d8bf">Portföy</span><span class="pos">(n.)</span></div><div><div class="m">портфолио</div></div><div class="ic">🌿</div></div>
+<div class="row"><div><span class="w" style="background:#f9d8bf">Portföy</span><span class="pos">(n.)</span></div><div><div class="m">портфолио</div></div><div class="ic">🏡</div></div>
 <div class="row"><div><span class="w" style="background:#d3e6c6">Netleşmek</span><span class="pos">(v.)</span></div><div><div class="m">проясняться, становиться ясным</div><div class="ex">Planım netleşiyor.</div></div><div class="ic">☁️</div></div>
 <div class="row"><div><span class="w" style="background:#d0dff2">Kabus</span><span class="pos">(n.)</span></div><div><div class="m">кошмар</div><div class="ex">Dün gece kabus gördüm.</div></div><div class="ic">✨</div></div>
-<div class="row"><div><span class="w" style="background:#dfd0ef">Ürkütücü</span><span class="pos">(adj.)</span></div><div><div class="m">пугающий</div><div class="ex">Rüya ürkütücüydü.</div></div><div class="ic">🌸</div></div>
+<div class="row"><div><span class="w" style="background:#dfd0ef">Ürkütücü</span><span class="pos">(adj.)</span></div><div><div class="m">пугающий</div><div class="ex">Rüya ürkütücüdü.</div></div><div class="ic">🌸</div></div>
 <div class="row"><div><span class="w" style="background:#f7e8b0">Zihin</span><span class="pos">(n.)</span></div><div><div class="m">ум, разум</div><div class="ex">Zihnim yorgundu.</div></div><div class="ic">💡</div></div>
 <div class="row"><div><span class="w" style="background:#f4c9d3">Dönem</span><span class="pos">(n.)</span></div><div><div class="m">период, этап</div><div class="ex">Sınav dönemi</div></div><div class="ic">♡</div></div>
-<div class="row"><div><span class="w" style="background:#f9d8bf">İçerik</span><span class="pos">(n.)</span></div><div><div class="m">контент</div></div><div class="ic">🌿</div></div>
+<div class="row"><div><span class="w" style="background:#f9d8bf">İçerik</span><span class="pos">(n.)</span></div><div><div class="m">контент</div></div><div class="ic">🏡</div></div>
 <div class="row"><div><span class="w" style="background:#d3e6c6">Abone</span><span class="pos">(n.)</span></div><div><div class="m">подписчик</div><div class="ex">Bu blogumda az abone var.</div></div><div class="ic">☁️</div></div>
 <div class="row"><div><span class="w" style="background:#d0dff2">Tahmin etmek</span><span class="pos">(v.)</span></div><div><div class="m">предполагать, угадывать</div><div class="ex">Tahmin ediyorum, bu dizi çok popüler olacak.</div></div><div class="ic">✨</div></div>
 <div class="row"><div><span class="w" style="background:#dfd0ef">Alkışlamak</span><span class="pos">(v.)</span></div><div><div class="m">аплодировать</div><div class="ex">Herkes alkışladı.</div></div><div class="ic">🌸</div></div>
 <div class="row"><div><span class="w" style="background:#f7e8b0">Duygusal</span><span class="pos">(adj.)</span></div><div><div class="m">эмоциональный, чувствительный</div><div class="ex">Bu şarkı çok duygusal.</div></div><div class="ic">💡</div></div>
 <div class="row"><div><span class="w" style="background:#f4c9d3">Tayfa</span><span class="pos">(n.)</span></div><div><div class="m">команда, банда, свои люди (неформально)</div><div class="ex">Benim tayfam çok iyi.</div></div><div class="ic">♡</div></div>
-<div class="row"><div><span class="w" style="background:#f9d8bf">Karşılaşmak</span><span class="pos">(v.)</span></div><div><div class="m">встречаться, столкнуться</div><div class="ex">Onunla ilk kez karşılaştık.</div></div><div class="ic">🌿</div></div>
-<div class="row"><div><span class="w" style="background:#d3e6c6">Atlayış</span><span class="pos">(n.)</span></div><div><div class="m">прыжок, прыжок, полёт</div><div class="ex">Bu atlayış çok güzeldi.</div></div><div class="ic">☁️</div></div>
+<div class="row"><div><span class="w" style="background:#f9d8bf">Karşılaşmak</span><span class="pos">(v.)</span></div><div><div class="m">встречаться, столкнуться</div><div class="ex">Onunla ilk kez karşılaştık.</div></div><div class="ic">🏡</div></div>
+<div class="row"><div><span class="w" style="background:#d3e6c6">Atlayış</span><span class="pos">(n.)</span></div><div><div class="m">прыжок, полёт</div><div class="ex">Bu atlayış çok güzeldi.</div></div><div class="ic">☁️</div></div>
 <div class="row"><div><span class="w" style="background:#d0dff2">Atmak</span><span class="pos">(v.)</span></div><div><div class="m">бросать, кидать</div><div class="ex">Topu at.</div></div><div class="ic">✨</div></div>
 <div class="row"><div><span class="w" style="background:#dfd0ef">Görev</span><span class="pos">(n.)</span></div><div><div class="m">задача, обязанность, миссия</div><div class="ex">Bu benim görevim.</div></div><div class="ic">🌸</div></div>
 <div class="row"><div><span class="w" style="background:#f7e8b0">Coğrafya</span><span class="pos">(n.)</span></div><div><div class="m">география</div></div><div class="ic">💡</div></div>
 <div class="row"><div><span class="w" style="background:#f4c9d3">Solmak</span><span class="pos">(v.)</span></div><div><div class="m">увядать, бледнеть</div><div class="ex">Çiçekler soldu.</div></div><div class="ic">♡</div></div>
-<div class="row"><div><span class="w" style="background:#f9d8bf">Azıcık</span><span class="pos">(adv.)</span></div><div><div class="m">немного, чуть-чуть</div><div class="ex">Azıcık bekle.</div></div><div class="ic">🌿</div></div>
+<div class="row"><div><span class="w" style="background:#f9d8bf">Azıcık</span><span class="pos">(adv.)</span></div><div><div class="m">немного, чуть-чуть</div><div class="ex">Azıcık bekle.</div></div><div class="ic">🏡</div></div>
 <div class="row"><div><span class="w" style="background:#d3e6c6">Samimiyet</span><span class="pos">(n.)</span></div><div><div class="m">искренность, душевность, открытость</div><div class="ex">Onun samimiyetini çok seviyorum.</div></div><div class="ic">☁️</div></div>
+<div class="row"><div><span class="w" style="background:#d0dff2">Ruh hali</span><span class="pos">(n.)</span></div><div><div class="m">настроение</div><div class="ex">Bugün ruh halim iyi.</div></div><div class="ic">✨</div></div>
+<div class="row"><div><span class="w" style="background:#dfd0ef">Keyif</span><span class="pos">(n.)</span></div><div><div class="m">удовольствие, хорошее настроение</div><div class="ex">Keyifli bir gün geçirdik.</div></div><div class="ic">🌸</div></div>
+<div class="row"><div><span class="w" style="background:#f7e8b0">Keyifsiz</span><span class="pos">(adj.)</span></div><div><div class="m">без настроения, подавленный</div><div class="ex">Bugün biraz keyifsizdim.</div></div><div class="ic">💡</div></div>
+<div class="row"><div><span class="w" style="background:#f4c9d3">Sarılmak</span><span class="pos">(v.)</span></div><div><div class="m">обниматься</div><div class="ex">Erkek arkadaşımla sarıldım.</div></div><div class="ic">♡</div></div>
+<div class="row"><div><span class="w" style="background:#f9d8bf">Koli</span><span class="pos">(n.)</span></div><div><div class="m">коробка, посылка</div><div class="ex">Paketi kargodan teslim aldım.</div></div><div class="ic">🏡</div></div>
+<div class="row"><div><span class="w" style="background:#d3e6c6">Barter</span><span class="pos">(n.)</span></div><div><div class="m">бартер</div><div class="ex">Bana barter olarak bir koli gönderdiler.</div></div><div class="ic">☁️</div></div>
+<div class="row"><div><span class="w" style="background:#d0dff2">İşbirliği</span><span class="pos">(n.)</span></div><div><div class="m">сотрудничество</div><div class="ex">Küçük bir markayla işbirliği yaptım.</div></div><div class="ic">✨</div></div>
+<div class="row"><div><span class="w" style="background:#dfd0ef">Teslim almak</span><span class="pos">(v.)</span></div><div><div class="m">получать, забирать</div><div class="ex">Paketi kargodan teslim aldım.</div></div><div class="ic">🌸</div></div>
+<div class="row"><div><span class="w" style="background:#f7e8b0">Yönetmek</span><span class="pos">(v.)</span></div><div><div class="m">вести, управлять</div><div class="ex">Blogumu yönetiyorum.</div></div><div class="ic">💡</div></div>
+<div class="row"><div><span class="w" style="background:#f4c9d3">Uydurmak</span><span class="pos">(v.)</span></div><div><div class="m">придумывать</div><div class="ex">Kendime bir egzersiz uydurdum.</div></div><div class="ic">♡</div></div>
+<div class="row"><div><span class="w" style="background:#f9d8bf">Yorgunluk</span><span class="pos">(n.)</span></div><div><div class="m">усталость</div><div class="ex">Bugün çok yorgunum.</div></div><div class="ic">🏡</div></div>
+<div class="row"><div><span class="w" style="background:#d3e6c6">Umut</span><span class="pos">(n.)</span></div><div><div class="m">надежда</div><div class="ex">Umut etmeyi bırakma.</div></div><div class="ic">☁️</div></div>
+<div class="row"><div><span class="w" style="background:#d0dff2">Kaygı</span><span class="pos">(n.)</span></div><div><div class="m">тревога</div><div class="ex">Kaygımı yenmeye çalışıyorum.</div></div><div class="ic">✨</div></div>
+<div class="row"><div><span class="w" style="background:#dfd0ef">İleri</span><span class="pos">(adv.)</span></div><div><div class="m">вперёд</div><div class="ex">İleri gitmeye çalışıyorum.</div></div><div class="ic">🌸</div></div>
+<div class="row"><div><span class="w" style="background:#f7e8b0">Başarmak</span><span class="pos">(v.)</span></div><div><div class="m">добиваться, успевать</div><div class="ex">Hedefime ulaşacağımdan eminim.</div></div><div class="ic">💡</div></div>
+<div class="row"><div><span class="w" style="background:#f4c9d3">İsrar</span><span class="pos">(n.)</span></div><div><div class="m">настойчивость</div><div class="ex">İsrarla çalışmaya devam ediyorum.</div></div><div class="ic">♡</div></div>
+<div class="row"><div><span class="w" style="background:#f9d8bf">Heyecan</span><span class="pos">(n.)</span></div><div><div class="m">волнение</div><div class="ex">Bu sahne çok heyecan vericiydi.</div></div><div class="ic">🏡</div></div>
+<div class="row"><div><span class="w" style="background:#d3e6c6">Hayran olmak</span><span class="pos">(v.)</span></div><div><div class="m">восхищаться</div><div class="ex">Ona hayranım.</div></div><div class="ic">☁️</div></div>
+<div class="row"><div><span class="w" style="background:#d0dff2">Karışmak</span><span class="pos">(v.)</span></div><div><div class="m">путаться</div><div class="ex">Aklımda her şey karışıyor.</div></div><div class="ic">✨</div></div>
+<div class="row"><div><span class="w" style="background:#dfd0ef">Helva</span><span class="pos">(n.)</span></div><div><div class="m">халва</div><div class="ex">Helvalı kahve içtik.</div></div><div class="ic">🌸</div></div>
+<div class="row"><div><span class="w" style="background:#f7e8b0">Buz pisti</span><span class="pos">(n.)</span></div><div><div class="m">каток</div><div class="ex">Buz pistinde kaydık.</div></div><div class="ic">💡</div></div>
+<div class="row"><div><span class="w" style="background:#f4c9d3">Dönme dolap</span><span class="pos">(n.)</span></div><div><div class="m">колесо обозрения</div><div class="ex">Dönme dolapta döndük.</div></div><div class="ic">♡</div></div>
+<div class="row"><div><span class="w" style="background:#f9d8bf">Işıklar</span><span class="pos">(n.)</span></div><div><div class="m">огни</div><div class="ex">Şehir ışıkları çok güzeldi.</div></div><div class="ic">🏡</div></div>
+<div class="row"><div><span class="w" style="background:#d3e6c6">Işıklı süslemeler</span><span class="pos">(n.)</span></div><div><div class="m">гирлянды</div><div class="ex">Işıklı süslemeler çok parlak.</div></div><div class="ic">☁️</div></div>
+<div class="row"><div><span class="w" style="background:#d0dff2">Malzeme</span><span class="pos">(n.)</span></div><div><div class="m">материалы</div><div class="ex">Marketten malzemeler aldım.</div></div><div class="ic">✨</div></div>
+<div class="row"><div><span class="w" style="background:#dfd0ef">İmkân</span><span class="pos">(n.)</span></div><div><div class="m">возможность</div><div class="ex">Para kazanma imkânım var.</div></div><div class="ic">🌸</div></div>
+<div class="row"><div><span class="w" style="background:#f7e8b0">Olanak</span><span class="pos">(n.)</span></div><div><div class="m">возможность</div><div class="ex">Bu bana bir olanak sağlıyor.</div></div><div class="ic">💡</div></div>
+<div class="row"><div><span class="w" style="background:#f4c9d3">Mezun</span><span class="pos">(n.)</span></div><div><div class="m">выпускник</div><div class="ex">Üniversiteden mezun oldum.</div></div><div class="ic">♡</div></div>
+<div class="row"><div><span class="w" style="background:#f9d8bf">Saç spreyi</span><span class="pos">(n.)</span></div><div><div class="m">лак для волос</div><div class="ex">Saç spreyi sıktım.</div></div><div class="ic">🏡</div></div>
+<div class="row"><div><span class="w" style="background:#d3e6c6">Isı koruyucu</span><span class="pos">(n.)</span></div><div><div class="m">термозащита</div><div class="ex">Isı koruyucu kullandım.</div></div><div class="ic">☁️</div></div>
+<div class="row"><div><span class="w" style="background:#d0dff2">Casting</span><span class="pos">(n.)</span></div><div><div class="m">кастинг</div><div class="ex">Casting’e gittim.</div></div><div class="ic">✨</div></div>
+<div class="row"><div><span class="w" style="background:#dfd0ef">Aktörlük</span><span class="pos">(n.)</span></div><div><div class="m">актёрское мастерство</div><div class="ex">Aktörlük kursuna gittim.</div></div><div class="ic">🌸</div></div>
+<div class="row"><div><span class="w" style="background:#f7e8b0">Oyunculuk</span><span class="pos">(n.)</span></div><div><div class="m">актёрская игра</div><div class="ex">Oyunculuk eğitimi alıyorum.</div></div><div class="ic">💡</div></div>
+<div class="row"><div><span class="w" style="background:#f4c9d3">Self-tape</span><span class="pos">(n.)</span></div><div><div class="m">селф-тейп</div><div class="ex">Self-tape gönderdim.</div></div><div class="ic">♡</div></div>
+<div class="row"><div><span class="w" style="background:#f9d8bf">Katılıyorum</span><span class="pos">(v.)</span></div><div><div class="m">соглашаться</div><div class="ex">Fikrine katılıyorum.</div></div><div class="ic">🏡</div></div>
 </div><div id="mine"></div>
-<div class="cnt" id="cnt">слов в словарике: 35</div>
-<form id="f">
-<h2>+ новое слово</h2>
-<input id="w" placeholder="слово (Türkçe)" required>
-<input id="m" placeholder="значение" required>
-<input id="e" placeholder="пример (необязательно)">
-<button class="add" type="submit">Записать ✨</button>
-<div class="note">Слова, добавленные здесь, сохраняются в этом браузере (локально).</div>
-</form>
+<div class="cnt" id="cnt">слов в словарике: 0</div>
+</div>
+<div class="card-mode" id="cardMode">
+<div class="card" id="card"><div class="card-word" id="cardWord">Kelimeyi görmek için dokun</div><div class="card-answer" id="cardAnswer"></div></div>
+<div class="card-btns">
+<button class="btn-dont" id="btnDont">Bilmiyorum ❌</button>
+<button class="btn-know" id="btnKnow">Biliyorum ✅</button>
+</div>
+<div class="card-progress" id="cardProgress"></div>
+</div>
+<div class="cnt" id="cnt2"></div>
 <div class="foot">one word a day, one step ahead ☆</div>
 </div>
 <script>
@@ -103,16 +156,16 @@ var BASE=[
 ["Yenmek","(v.)","победить, преодолеть (страх, проблему)",""],
 ["Hedeflemek","(v.)","ставить целью, стремиться к чему-то",""],
 ["Bölüm","(n.)","серия","Bu dizinin onuncu bölümünü izledim."],
-["Sarmak","(v.)","обнимать, притягивать, затягивать","Bu dizi beni sarıyor."],
+["Sarmak","(v.)","обнимать, притягивать, затягивать","Bu dizi beni sırıyor."],
 ["Herhalde","(adv.)","наверное, вероятно","Herhalde bu akşam uyuyacağım."],
 ["Muhtemelen","(adv.)","вероятно (более формально)",""],
-["İlkbahar","(n.)","весна","İlkbaharda Antalya’ya gideceğiz."],
+["İlkbahar","(n.)","весна","İlkbaharda Antalya’ya gideceğimiz."],
 ["Sonbahar","(n.)","осень",""],
 ["Artık","(adv.)","уже","Antalya’da artık yüzebilirim."],
 ["Portföy","(n.)","портфолио",""],
 ["Netleşmek","(v.)","проясняться, становиться ясным","Planım netleşiyor."],
 ["Kabus","(n.)","кошмар","Dün gece kabus gördüm."],
-["Ürkütücü","(adj.)","пугающий","Rüya ürkütücüydü."],
+["Ürkütücü","(adj.)","пугающий","Rüya ürkütücüdü."],
 ["Zihin","(n.)","ум, разум","Zihnim yorgundu."],
 ["Dönem","(n.)","период, этап","Sınav dönemi"],
 ["İçerik","(n.)","контент",""],
@@ -122,16 +175,51 @@ var BASE=[
 ["Duygusal","(adj.)","эмоциональный, чувствительный","Bu şarkı çok duygusal."],
 ["Tayfa","(n.)","команда, банда, свои люди (неформально)","Benim tayfam çok iyi."],
 ["Karşılaşmak","(v.)","встречаться, столкнуться","Onunla ilk kez karşılaştık."],
-["Atlayış","(n.)","прыжок, прыжок, полёт","Bu atlayış çok güzeldi."],
+["Atlayış","(n.)","прыжок, полёт","Bu atlayış çok güzeldi."],
 ["Atmak","(v.)","бросать, кидать","Topu at."],
 ["Görev","(n.)","задача, обязанность, миссия","Bu benim görevim."],
 ["Coğrafya","(n.)","география",""],
 ["Solmak","(v.)","увядать, бледнеть","Çiçekler soldu."],
 ["Azıcık","(adv.)","немного, чуть-чуть","Azıcık bekle."],
-["Samimiyet","(n.)","искренность, душевность, открытость","Onun samimiyetini çok seviyorum."]
+["Samimiyet","(n.)","искренность, душевность, открытость","Onun samimiyetini çok seviyorum."],
+["Ruh hali","(n.)","настроение","Bugün ruh halim iyi."],
+["Keyif","(n.)","удовольствие, хорошее настроение","Keyifli bir gün geçirdik."],
+["Keyifsiz","(adj.)","без настроения, подавленный","Bugün biraz keyifsizdim."],
+["Sarılmak","(v.)","обниматься","Erkek arkadaşımla sarıldım."],
+["Koli","(n.)","коробка, посылка","Paketi kargodan teslim aldım."],
+["Barter","(n.)","бартер","Bana barter olarak bir koli gönderdiler."],
+["İşbirliği","(n.)","сотрудничество","Küçük bir markayla işbirliği yaptım."],
+["Teslim almak","(v.)","получать, забирать","Paketi kargodan teslim aldım."],
+["Yönetmek","(v.)","вести, управлять","Blogumu yönetiyorum."],
+["Uydurmak","(v.)","придумывать","Kendime bir egzersiz uydurdum."],
+["Yorgunluk","(n.)","усталость","Bugün çok yorgunum."],
+["Umut","(n.)","надежда","Umut etmeyi bırakma."],
+["Kaygı","(n.)","тревога","Kaygımı yenmeye çalışıyorum."],
+["İleri","(adv.)","вперёд","İleri gitmeye çalışıyorum."],
+["Başarmak","(v.)","добиваться, успевать","Hedefime ulaşacağımdan eminim."],
+["İsrar","(n.)","настойчивость","İsrarla çalışmaya devam ediyorum."],
+["Heyecan","(n.)","волнение","Bu sahne çok heyecan vericiydi."],
+["Hayran olmak","(v.)","восхищаться","Ona hayranım."],
+["Karışmak","(v.)","путаться","Aklımda her şey karışıyor."],
+["Helva","(n.)","халва","Helvalı kahve içtik."],
+["Buz pisti","(n.)","каток","Buz pistinde kaydık."],
+["Dönme dolap","(n.)","колесо обозрения","Dönme dolapta döndük."],
+["Işıklar","(n.)","огни","Şehir ışıkları çok güzeldi."],
+["Işıklı süslemeler","(n.)","гирлянды","Işıklı süslemeler çok parlak."],
+["Malzeme","(n.)","материалы","Marketten malzemeler aldım."],
+["İmkân","(n.)","возможность","Para kazanma imkânım var."],
+["Olanak","(n.)","возможность","Bu bana bir olanak sağlıyor."],
+["Mezun","(n.)","выпускник","Üniversiteden mezun oldum."],
+["Saç spreyi","(n.)","лак для волос","Saç spreyi sıktım."],
+["Isı koruyucu","(n.)","термозащита","Isı koruyucu kullandım."],
+["Casting","(n.)","кастинг","Casting’e gittim."],
+["Aktörlük","(n.)","актёрское мастерство","Aktörlük kursuna gittim."],
+["Oyunculuk","(n.)","актёрская игра","Oyunculuk eğitimi alıyorum."],
+["Self-tape","(n.)","селф-тейп","Self-tape gönderdim."],
+["Katılıyorum","(v.)","соглашаться","Fikrine katılıyorum."]
 ];
 var COL=["#f4c9d3","#f9d8bf","#d3e6c6","#d0dff2","#dfd0ef","#f7e8b0"];
-var ICO=["♡","🌿","☁️","✨","🌸","💡"];
+var ICO=["♡","🏡","☁️","✨","🌸","💡"];
 var mine=[];
 try{mine=JSON.parse(localStorage.getItem("slovarik")||"[]")||[]}catch(e){mine=[]}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&","<":"<",">":">",'"':"""}[c]})}
@@ -141,15 +229,42 @@ all.forEach(function(r,j){var i=j+B;
 h+='<div class="row"><div><span class="w" style="background:'+COL[i%6]+'">'+esc(r[0])+'</span><span class="pos">'+esc(r[1])+'</span></div><div><div class="m">'+esc(r[2])+'</div>'+(r[3]?'<div class="ex">'+esc(r[3])+'</div>':'')+'</div>'+
 (i>=B?'<button class="del" data-i="'+(i-B)+'" aria-label="удалить">✕</button>':'<div class="ic">'+ICO[i%6]+'</div>')+'</div>';});
 document.getElementById("mine").innerHTML=h;
-document.getElementById("cnt").textContent="слов в словарике: "+(B+all.length);}
+document.getElementById("cnt").textContent="слов в словарике: "+(B+all.length);
+document.getElementById("cnt2").textContent="слов в словарике: "+(B+all.length);}
 function save(){try{localStorage.setItem("slovarik",JSON.stringify(mine))}catch(e){}}
-document.getElementById("f").addEventListener("submit",function(ev){
+document.getElementById("f")&&document.getElementById("f").addEventListener("submit",function(ev){
 ev.preventDefault();
 var g=function(id){return document.getElementById(id).value.trim()};
 mine.push([g("w"),"",g("m"),g("e")]);save();render();ev.target.reset();});
 document.getElementById("mine").addEventListener("click",function(ev){
 var i=ev.target.getAttribute&&ev.target.getAttribute("data-i");
 if(i!==null&&i!==undefined){mine.splice(+i,1);save();render();}});
+
+// Card mode
+var cardIndex=0, cardOrder=[];
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function startCards(){
+cardOrder=shuffle(BASE.slice());
+cardIndex=0;
+showCard();
+}
+function showCard(){
+if(cardIndex>=cardOrder.length){cardIndex=0;shuffle(cardOrder);}
+var r=cardOrder[cardIndex];
+document.getElementById("cardWord").textContent=r[0];
+document.getElementById("cardAnswer").textContent=r[2]+(r[3]?" — "+r[3]:"");
+document.getElementById("cardAnswer").classList.remove("show");
+document.getElementById("cardProgress").textContent=(cardIndex+1)+" / "+cardOrder.length;}
+document.getElementById("card").addEventListener("click",function(){
+document.getElementById("cardAnswer").classList.add("show");});
+document.getElementById("btnKnow").addEventListener("click",function(){cardIndex++;showCard();});
+document.getElementById("btnDont").addEventListener("click",function(){cardIndex++;showCard();});
+document.getElementById("modeBtn").addEventListener("click",function(){
+var lm=document.getElementById("list-mode");
+var cm=document.getElementById("cardMode");
+if(cm.classList.contains("active")){cm.classList.remove("active");lm.style.display="";this.textContent="🎰 Kart moduna geç";}
+else{lm.style.display="none";cm.classList.add("active");this.textContent="📖 Sözlüğe dön";startCards();}
+});
 render();
 </script>
 </body>
