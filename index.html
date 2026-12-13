@@ -18,15 +18,23 @@ input{font:inherit;padding:8px;border:1px solid #e3d5bd;border-radius:8px;width:
 .w{font-weight:700;background:#f4c9d3;padding:4px 8px;border-radius:6px}
 .card-mode{display:none;text-align:center}
 .card-mode.active{display:block}
-.card{background:#fff;border:2px solid var(--line);border-radius:16px;padding:30px;margin:20px 0;min-height:150px}
-.card-input{width:100%;padding:10px;border:2px solid var(--accent);border-radius:10px;margin-top:10px}
-.btn-check{background:var(--accent);color:#fff;border:0;padding:10px 20px;border-radius:10px;cursor:pointer}
+.card{background:#fff;border:2px solid var(--line);border-radius:16px;padding:24px 16px;margin:16px 0}
+.quiz-word{font-family:'Caveat',cursive;font-size:28px;margin-bottom:16px}
+.option{display:block;width:100%;margin:8px 0;padding:12px;border:2px solid #e3d5bd;border-radius:12px;background:#fffdf7;font:inherit;font-size:15px;cursor:pointer;text-align:left}
+.option:hover{border-color:var(--accent)}
+.option.correct{background:#d3e6c6;border-color:#8bbf7a}
+.option.wrong{background:#f4c9d3;border-color:#d98e9c}
+.feedback{margin-top:12px;font-size:16px;min-height:24px}
+.feedback.ok{color:#3a7a4a}
+.feedback.bad{color:#a8636f}
+.next-btn{margin-top:16px;background:var(--accent);color:#fff;border:0;padding:12px 24px;border-radius:12px;font:inherit;font-weight:700;cursor:pointer;display:none}
+.mode-select button{display:block;width:100%;margin:8px 0;padding:12px;border:2px solid var(--accent);border-radius:12px;background:#fff;font:inherit;font-weight:700;cursor:pointer}
 </style>
 </head>
 <body>
 <div class="nb">
 <h1>Словарик <span style="color:#d98e9c">notes</span> 🌷</h1>
-<button class="mode-btn" id="modeBtn">🎰 Kart moduna geç</button>
+<button class="mode-btn" id="modeBtn">🎰 Quiz moduna geç</button>
 <button class="add-word-btn" id="addWordBtn">+ Yeni kelime ekle</button>
 <div class="form-collapse" id="addForm">
 <input id="fWord" placeholder="Türkçe kelime">
@@ -36,16 +44,16 @@ input{font:inherit;padding:8px;border:1px solid #e3d5bd;border-radius:8px;width:
 </div>
 <div id="list"></div>
 <div class="card-mode" id="cardMode">
-<div id="modeSelect">
-<button data-mode="ru2tr">Rusça → Türkçe</button>
-<button data-mode="tr2ru">Türkçe → Rusça</button>
+<div id="modeSelect" class="mode-select">
+<button data-mode="ru2tr">Rusça → 4 Türkçe seçenek</button>
+<button data-mode="tr2ru">Türkçe → 4 Rusça seçenek</button>
 </div>
 <div id="cardArea"></div>
 </div>
 </div>
 <script>
 let WORDS = [
-{w:"Yayın", m:"эфир, публикация, выпуск, трансляция", ex:"Yeni dizi yayını başladı. / Yeni video yayınlandı."},
+{w:"Yayın", m:"эфир, публикация, выпуск, трансляция", ex:"Yeni dizi yayını başladı."},
 {w:"Ruh hali", m:"настроение", ex:"Bugün ruh halim iyi."},
 {w:"Keyif", m:"удовольствие", ex:"Keyifli bir gün."},
 {w:"Sarılmak", m:"обниматься", ex:"Erkek arkadaşımla sarıldım."},
@@ -71,7 +79,7 @@ saveBtn.onclick = () => {
   const w = document.getElementById('fWord').value.trim();
   const m = document.getElementById('fMeaning').value.trim();
   const ex = document.getElementById('fExample').value.trim();
-  if(w) WORDS.unshift({w, m, ex});
+  if(w && m) WORDS.unshift({w, m, ex});
   document.getElementById('fWord').value = '';
   document.getElementById('fMeaning').value = '';
   document.getElementById('fExample').value = '';
@@ -82,43 +90,74 @@ modeBtn.onclick = () => {
   const on = cardMode.classList.contains('active');
   cardMode.classList.toggle('active', !on);
   listEl.style.display = on ? 'block' : 'none';
-  modeBtn.textContent = on ? '🎰 Kart moduna geç' : '📖 Sözlüğe dön';
+  modeBtn.textContent = on ? '🎰 Quiz moduna geç' : '📖 Sözlüğe dön';
+  if(!on){
+    document.getElementById('modeSelect').style.display = 'block';
+    document.getElementById('cardArea').innerHTML = '';
+  }
 };
 document.getElementById('modeSelect').onclick = e => {
   const btn = e.target.closest('button[data-mode]');
   if(!btn) return;
   document.getElementById('modeSelect').style.display = 'none';
-  startCards(btn.dataset.mode);
+  startQuiz(btn.dataset.mode);
 };
-function startCards(mode){
+function shuffle(arr){
+  return [...arr].sort(() => Math.random() - 0.5);
+}
+function getOptions(correct, allValues, count=4){
+  const others = allValues.filter(v => v !== correct);
+  const picked = shuffle(others).slice(0, count-1);
+  return shuffle([correct, ...picked]);
+}
+function startQuiz(mode){
   let idx = 0;
-  const order = [...WORDS].sort(() => Math.random() - 0.5);
+  const order = shuffle(WORDS);
+  const area = document.getElementById('cardArea');
   function next(){
     if(idx >= order.length){
-      document.getElementById('cardArea').innerHTML = `<p>Bitti!</p><button onclick="location.reload()">Tekrar</button>`;
+      area.innerHTML = `<div class="card"><p style="font-size:20px">Bitti! 🎉</p><button class="next-btn" style="display:block" onclick="location.reload()">Tekrar başla</button></div>`;
       return;
     }
     const it = order[idx];
-    const area = document.getElementById('cardArea');
-    if(mode === 'ru2tr'){
-      area.innerHTML = `<div class="card"><div>${it.m}</div><input class="card-input" id="ans" placeholder="Türkçesi?"><button class="btn-check" id="chk">Kontrol</button><div id="fb"></div></div>`;
-      document.getElementById('chk').onclick = () => {
-        const val = document.getElementById('ans').value.trim().toLowerCase();
-        const ok = val === it.w.toLowerCase();
-        document.getElementById('fb').textContent = ok ? '✅ Doğru!' : '❌ Doğrusu: ' + it.w;
-        document.getElementById('chk').textContent = 'Devam';
-        document.getElementById('chk').onclick = () => { idx++; next(); };
-      };
-    } else {
-      area.innerHTML = `<div class="card"><div>${it.w}</div><input class="card-input" id="ans" placeholder="Rusçası?"><button class="btn-check" id="chk">Kontrol</button><div id="fb"></div></div>`;
-      document.getElementById('chk').onclick = () => {
-        const val = document.getElementById('ans').value.trim().toLowerCase();
-        const ok = it.m.toLowerCase().includes(val);
-        document.getElementById('fb').textContent = ok ? '✅ Doğru!' : '❌ Doğrusu: ' + it.m;
-        document.getElementById('chk').textContent = 'Devam';
-        document.getElementById('chk').onclick = () => { idx++; next(); };
-      };
+    const isRu2Tr = mode === 'ru2tr';
+    const question = isRu2Tr ? it.m : it.w;
+    const correct = isRu2Tr ? it.w : it.m;
+    const allVals = isRu2Tr ? WORDS.map(x=>x.w) : WORDS.map(x=>x.m);
+    const options = getOptions(correct, allVals);
+    area.innerHTML = `
+      <div class="card">
+        <div class="quiz-word">${question}</div>
+        <div id="options"></div>
+        <div class="feedback" id="fb"></div>
+        <button class="next-btn" id="nextBtn">Sonraki →</button>
+      </div>`;
+    const optsEl = document.getElementById('options');
+    options.forEach(opt => {
+      const b = document.createElement('button');
+      b.className = 'option';
+      b.textContent = opt;
+      b.onclick = () => check(b, opt, correct, isRu2Tr);
+      optsEl.appendChild(b);
+    });
+    document.getElementById('nextBtn').onclick = () => { idx++; next(); };
+  }
+  function check(btn, chosen, correct, isRu2Tr){
+    const buttons = document.querySelectorAll('.option');
+    buttons.forEach(b => b.onclick = null);
+    const fb = document.getElementById('fb');
+    const nextBtn = document.getElementById('nextBtn');
+    if(chosen === correct){
+      btn.classList.add('correct');
+      fb.className = 'feedback ok';
+      fb.innerHTML = '✅ Doğru!';
+    }else{
+      btn.classList.add('wrong');
+      buttons.forEach(b => { if(b.textContent === correct) b.classList.add('correct'); });
+      fb.className = 'feedback bad';
+      fb.innerHTML = '❌ Yanlış<br><small>Doğru cevap: <b>' + correct + '</b></small>';
     }
+    nextBtn.style.display = 'inline-block';
   }
   next();
 }
